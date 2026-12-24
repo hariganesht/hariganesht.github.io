@@ -98,8 +98,8 @@ const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
 const D={
   bank:1000,win:100,prices:[20,40,60],guessBonus:20,
   miss:[0.25,1,2,3.5,5.5,8],     // distance past the target edge, in target half-widths, short and long
-  choiceReps:2,                  // per distance and side: 24 choice rounds per part
-  required:8,hits:4,             // per part
+  choiceReps:1,                  // per distance and side: 12 choice rounds per part
+  required:4,hits:2,             // per part, so 18 rounds in all
   gustHit:.5,                    // chance that a gust on the second shot leaves the ball on the target
   theta:[.45,2]                  // range of sling strengths
 };
@@ -140,7 +140,7 @@ function money(d){if(!d)return;setBank(E.bank+d);const a=$('amt');a.classList.re
 function part(env,demo){
   const all=D.miss.flatMap(d=>[-(1+d),1+d]);
   const choice=demo?[-1.25,3,-6.5]:Array.from({length:D.choiceReps},()=>all).flat();
-  const req=demo?[2]:shuffle(D.miss.concat(shuffle(D.miss).slice(0,D.required-D.miss.length))).map((d,i)=>(i%2?1:-1)*(1+d));
+  const req=demo?[2]:shuffle(D.miss).slice(0,D.required).map((d,i)=>(i%2?1:-1)*(1+d));
   const hit=demo?[]:Array.from({length:D.hits},()=>pick([.3,.8])*sgn());
   const r=choice.map(off=>({env,kind:'choice',off})).concat(req.map(off=>({env,kind:'required',off})),hit.map(off=>({env,kind:'hit',off})));
   const k=Math.round(r.length*PARTS[env].g),g=shuffle(r.map((_,i)=>i<k));
